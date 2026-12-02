@@ -1,19 +1,7 @@
-"""Automated Stock Exchange System.
-
-Users create accounts, then place bids (buy orders) and asks (sell orders).
-Each new order is matched against open orders for the same stock: a bid
-matches an ask when the bidding price is greater than or equal to the asking
-price. Every executed match is appended to trades.txt.
-
-Run with:  python project.py
-"""
-
 TRADE_FILE = "trades.txt"
 
 
 class Account:
-    """A user of the exchange, with an automatically assigned unique ID."""
-
     next_id = 1
 
     def __init__(self, first_name, last_name, email):
@@ -25,8 +13,6 @@ class Account:
 
 
 class Order:
-    """An open order for a stock. amount is the quantity still unfilled."""
-
     def __init__(self, stock_name, price, amount, user_id):
         self.stock_name = stock_name
         self.price = price
@@ -35,11 +21,11 @@ class Order:
 
 
 class Bidding(Order):
-    """An order to buy a stock at up to the given price."""
+    pass
 
 
 class Asking(Order):
-    """An order to sell a stock at no less than the given price."""
+    pass
 
 
 def read_required(prompt):
@@ -108,7 +94,6 @@ def read_order_details(accounts):
 
 
 def record_trade(bid, ask, amount):
-    """Append the record before deducting the matched quantity."""
     with open(TRADE_FILE, "a") as trade_file:
         trade_file.write(
             f"Stock name: {bid.stock_name}\n"
@@ -120,13 +105,11 @@ def record_trade(bid, ask, amount):
 
 
 def match_order(order, bids, asks, is_bid):
-    """Match the new order against compatible orders in arrival order."""
     if is_bid:
         opposite_orders = asks
     else:
         opposite_orders = bids
 
-    # Use a copy because filled orders are removed from the live lists.
     for opposite_order in opposite_orders[:]:
         if is_bid:
             bid = order

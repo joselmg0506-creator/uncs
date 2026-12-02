@@ -1,4 +1,27 @@
+"""Automated Stock Exchange System.
+
+Users create accounts, then place bids (buy orders) and asks (sell orders).
+Each new order is matched against open orders for the same stock: a bid
+matches an ask when the bidding price is greater than or equal to the asking
+price. Every executed match is appended to trades.txt.
+
+Run with:  python project.py
+"""
+
 TRADE_FILE = "trades.txt"
+
+
+class Account:
+    """A user of the exchange, with an automatically assigned unique ID."""
+
+    next_id = 1
+
+    def __init__(self, first_name, last_name, email):
+        self.first_name = first_name
+        self.last_name = last_name
+        self.email = email
+        self.user_id = str(Account.next_id)
+        Account.next_id += 1
 
 
 class Order:
@@ -27,11 +50,23 @@ def read_required(prompt):
         print("This field cannot be empty.")
 
 
+def read_email():
+    while True:
+        email = read_required("Email address: ")
+        local, at, domain = email.partition("@")
+        if local and at and "." in domain and " " not in email:
+            return email
+        print("Enter a valid email address, such as name@example.com.")
+
+
 def create_account(accounts):
-    name = read_required("Name: ")
-    user_id = str(len(accounts) + 1)
-    accounts[user_id] = name
-    print(f"Account created for {name}. Your user ID is {user_id}.")
+    first_name = read_required("First name: ")
+    last_name = read_required("Last name: ")
+    email = read_email()
+    account = Account(first_name, last_name, email)
+    accounts[account.user_id] = account
+    print(f"Account created for {first_name} {last_name}. "
+          f"Your user ID is {account.user_id}.")
 
 
 def read_user_id(accounts):
